@@ -9,7 +9,7 @@ from typing import Any
 
 from PIL import Image
 
-from .base import MatchResult, percent_pixels_differing
+from .base import MatchResult
 
 
 class ODiffBinaryNotFoundError(RuntimeError):
@@ -201,17 +201,11 @@ class ODiffMatcher:
                 actual_size=Image.open(actual_path).size,
             )
         if reason == "pixel-diff":
-            # odiff rounds diffPercentage to two decimal places.
-            diff_count = float(result.get("diffCount", 0))
-            with Image.open(actual_path) as actual_image:
-                diff_percentage = percent_pixels_differing(
-                    diff_count, actual_image.size
-                )
-
+            # odiff main sends the unrounded ratio: 100 * diffCount / (width * height).
             return MatchResult(
                 matched=False,
-                score=diff_count,
-                diff_percentage=diff_percentage,
+                score=float(result.get("diffCount", 0)),
+                diff_percentage=float(result["diffPercentage"]),
             )
 
         raise RuntimeError(f"odiff returned unexpected result: {result!r}")

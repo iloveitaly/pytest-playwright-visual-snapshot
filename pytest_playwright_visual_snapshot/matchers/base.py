@@ -25,11 +25,7 @@ class MatchResult:
 
 
 def percent_pixels_differing(diff_count: int | float, size: tuple[int, int]) -> float:
-    """Exact percent of differing pixels, on a 0-100 scale.
-
-    odiff's JSON `diffPercentage` is rounded to two decimals. Matchers report
-    this ratio so an allowance compares the unrounded value.
-    """
+    """Exact percent of differing pixels, on a 0-100 scale."""
     width, height = size
     total_pixels = width * height
 
