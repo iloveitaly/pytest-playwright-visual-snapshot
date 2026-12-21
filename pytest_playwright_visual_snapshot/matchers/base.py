@@ -24,6 +24,14 @@ class MatchResult:
     "percent of pixels that differ, from 0 to 100. unset for a size mismatch"
 
 
+def percent_pixels_differing(diff_count: int | float, size: tuple[int, int]) -> float:
+    """Exact percent of differing pixels, on a 0-100 scale."""
+    width, height = size
+    total_pixels = width * height
+
+    return float(diff_count) / total_pixels * 100
+
+
 class ImageMatcher(Protocol):
     name: str
 
