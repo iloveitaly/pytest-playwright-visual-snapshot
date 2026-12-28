@@ -7,6 +7,8 @@ from concurrent.futures import Future
 from pathlib import Path
 from typing import Any
 
+from PIL import Image
+
 from .base import MatchResult
 
 
@@ -192,8 +194,6 @@ class ODiffMatcher:
 
         reason = result.get("reason")
         if reason == "layout-diff":
-            from PIL import Image
-
             return MatchResult(
                 matched=False,
                 size_mismatch=True,
@@ -201,6 +201,7 @@ class ODiffMatcher:
                 actual_size=Image.open(actual_path).size,
             )
         if reason == "pixel-diff":
+            # odiff main sends the unrounded ratio: 100 * diffCount / (width * height).
             return MatchResult(
                 matched=False,
                 score=float(result.get("diffCount", 0)),
